@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Survey on Department Alumni Association Activities - University of Calicut</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Official University Header -->
+  <header class="header-brand">
+    <div class="header-container">
+      <div class="logo-placeholder">
+        <!-- University of Calicut Emblem/Seal Placeholder SVG -->
+        <svg viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="2" fill="none" />
+          <path d="M50 15 L25 40 L50 65 L75 40 Z" stroke="currentColor" stroke-width="2" fill="none"/>
+          <path d="M50 35 L40 45 L50 55 L60 45 Z" fill="currentColor"/>
+          <text x="50" y="80" text-anchor="middle" font-size="8" font-family="Cinzel, serif" font-weight="bold" fill="currentColor">CALICUT</text>
+        </svg>
+      </div>
+      <h1>UNIVERSITY OF CALICUT</h1>
+      <h2>Survey on Department Alumni Association Activities (Last Five Years)</h2>
+      <p class="purpose">
+        <strong>Purpose:</strong> This survey aims to collect comprehensive information regarding the functioning and activities of Department Alumni Associations during the last five academic years. The information collected will be used for updating the University's official records, annual reports, accreditation documentation, and institutional publications.
+      </p>
+    </div>
+  </header>
+
+  <!-- Progress Bar sticky header -->
+  <div class="progress-container">
+    <div class="progress-bar-wrapper">
+      <span class="progress-label" id="currentSectionName">Section A: Department Details</span>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressBar"></div>
+      </div>
+      <span class="progress-percentage" id="progressPct">0%</span>
+    </div>
+  </div>
+
+  <!-- Main layout grid: Navigation sidebar + Active Section Panel -->
+  <div class="main-wrapper">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar-nav">
+      <div class="sidebar-title">Sections Index</div>
+      <ul class="nav-list" id="sidebarList">
+        <li class="nav-item active" data-section="section-a">
+          <button type="button">
+            <span class="nav-indicator">A</span>
+            <span>Department Details</span>
+          </button>
+        </li>
+        <li class="nav-item" data-section="section-b">
+          <button type="button">
+            <span class="nav-indicator">B</span>
+            <span>Office Bearers</span>
+          </button>
+        </li>
+        <li class="nav-item" data-section="section-c">
+          <button type="button">
+            <span class="nav-indicator">C</span>
+            <span>Meetings Conducted</span>
+          </button>
+        </li>
+        <li class="nav-item" data-section="section-d">
+          <button type="button">
+            <span class="nav-indicator">D</span>
+            <span>Activities Organized</span>
+          </button>
+        </li>
+        <li class="nav-item" data-section="section-e">
+          <button type="button">
+            <span class="nav-indicator">E</span>
+            <span>Alumni Contributions</span>
+          </button>
+        </li>
+        <li class="nav-item" data-section="section-f">
+          <button type="button">
+            <span class="nav-indicator">F</span>
+            <span>Scholarships & Awards</span>
+          </button>
+        </li>
+        <li class="nav-item" data-section="section-g">
+          <button type="button">
+            <span class="nav-indicator">G</span>
+            <span>Student Support</span>
+          </button>
+        </li>
+        <li class="nav-item" data-section="section-h">
+          <button type="button">
+            <span class="nav-indicator">H</span>
+            <span>Distinguished Alumni</span>
+          </button>
+        </li>
+        <li class="nav-item" data-section="section-i">
+          <button type="button">
+            <span class="nav-indicator">I</span>
+            <span>Publications</span>
+          </button>
+        </li>
+        <li class="nav-item" data-section="section-j">
+          <button type="button">
+            <span class="nav-indicator">J</span>
+            <span>Documents & Photos</span>
+          </button>
+        </li>
+        <li class="nav-item" data-section="section-k">
+          <button type="button">
+            <span class="nav-indicator">K</span>
+            <span>Achievements</span>
+          </button>
+        </li>
+        <li class="nav-item" data-section="section-l">
+          <button type="button">
+            <span class="nav-indicator">L</span>
+            <span>Future Plans</span>
+          </button>
+        </li>
+        <li class="nav-item" data-section="section-m">
+          <button type="button">
+            <span class="nav-indicator">M</span>
+            <span>Challenges & Suggest</span>
+          </button>
+        </li>
+        <li class="nav-item" data-section="section-n">
+          <button type="button">
+            <span class="nav-indicator">N</span>
+            <span>Declaration</span>
+          </button>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- Form Content Area -->
+    <main class="form-content-area">
+      <form id="alumniSurveyForm" novalidate>
+        
+        <!-- SECTION A: Department Details -->
+        <section id="section-a" class="section-card active">
+          <div class="section-header">
+            <span class="section-tag">Section A</span>
+            <h3>Department Details</h3>
+            <p class="section-instruction">Provide basic details regarding the academic teaching department and the registered status of the Alumni Association.</p>
+          </div>
+          
+          <div class="form-grid">
+            <div class="form-group col-6">
+              <label for="dept_name" class="form-label">1. Name of the Department <span class="required-star">*</span></label>
+              <input type="text" id="dept_name" name="dept_name" class="form-control" placeholder="e.g., Department of Computer Science" required>
+              <span class="form-error-msg">This field is required.</span>
+            </div>
+            
+            <div class="form-group col-6">
+              <label for="faculty_school" class="form-label">2. Faculty/School <span class="required-star">*</span></label>
+              <input type="text" id="faculty_school" name="faculty_school" class="form-control" placeholder="e.g., School of Physical Sciences" required>
+              <span class="form-error-msg">This field is required.</span>
+            </div>
+            
+            <div class="form-group col-6">
+              <label for="alumni_name" class="form-label">3. Name of the Alumni Association <span class="required-star">*</span></label>
+              <input type="text" id="alumni_name" name="alumni_name" class="form-control" placeholder="e.g., Computer Science Department Alumni Association" required>
+              <span class="form-error-msg">This field is required.</span>
+            </div>
+            
+            <div class="form-group col-6">
+              <label for="est_year" class="form-label">4. Year of Establishment of the Association <span class="required-star">*</span></label>
+              <input type="number" id="est_year" name="est_year" min="1968" max="2026" class="form-control" placeholder="YYYY" required>
+              <span class="form-error-msg">Please enter a valid year.</span>
+            </div>
+            
+            <div class="form-group col-6">
+              <label class="form-label">5. Whether the Alumni Association is officially registered? <span class="required-star">*</span></label>
+              <div class="options-stack">
+                <label class="control-option">
+                  <input type="radio" name="is_registered" value="Yes" required>
+                  <span>Yes (Officially Registered)</span>
+                </label>
+                <label class="control-option">
+                  <input type="radio" name="is_registered" value="No">
+                  <span>No (Unregistered / Informal)</span>
+                </label>
+              </div>
+              <span class="form-error-msg">Please select an option.</span>
+            </div>
+            
+            <div class="form-group col-6" id="reg_num_wrapper">
+              <label for="reg_number" class="form-label">6. Registration Number (if applicable)</label>
+              <input type="text" id="reg_number" name="reg_number" class="form-control" placeholder="e.g., Registry number under Societies Act">
+            </div>
+            
+            <div class="form-group col-12">
+              <label for="alumni_website" class="form-label">7. Website / Social Media Page (if available)</label>
+              <input type="url" id="alumni_website" name="alumni_website" class="form-control" placeholder="https://alumni.uoc.ac.in/dept-name or Facebook link">
+            </div>
+            
+            <div class="form-group col-6">
+              <label for="contact_name" class="form-label">8. Department Contact Person <span class="required-star">*</span></label>
+              <input type="text" id="contact_name" name="contact_name" class="form-control" placeholder="e.g., Dr. Hari Kumar" required>
+              <span class="form-error-msg">This field is required.</span>
+            </div>
+            
+            <div class="form-group col-6">
+              <label for="contact_designation" class="form-label">9. Designation <span class="required-star">*</span></label>
+              <input type="text" id="contact_designation" name="contact_designation" class="form-control" placeholder="e.g., Professor & Head / Alumni Coordinator" required>
+              <span class="form-error-msg">This field is required.</span>
+            </div>
+            
+            <div class="form-group col-6">
+              <label for="contact_email" class="form-label">10. Email Address <span class="required-star">*</span></label>
+              <input type="email" id="contact_email" name="contact_email" class="form-control" placeholder="e.g., deptalumni@uoc.ac.in" required>
+              <span class="form-error-msg">Please enter a valid email address.</span>
+            </div>
+            
+            <div class="form-group col-6">
+              <label for="contact_mobile" class="form-label">11. Mobile Number <span class="required-star">*</span></label>
+              <input type="tel" id="contact_mobile" name="contact_mobile" class="form-control" placeholder="10-digit number" pattern="[0-9]{10}" required>
+              <span class="form-error-msg">Please enter a valid 10-digit mobile number.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION B: Alumni Association Office Bearers -->
+        <section id="section-b" class="section-card">
+          <div class="section-header">
+            <span class="section-tag">Section B</span>
+            <h3>Alumni Association Office Bearers</h3>
+            <p class="section-instruction">Provide details of the current office bearers governing the Alumni Association.</p>
+          </div>
+          
+          <div class="dynamic-container" id="officeBearersList">
+            <!-- Dynamic entries inserted here -->
+          </div>
+          <button type="button" class="btn-add-item" id="btnAddBearer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            Add Office Bearer
+          </button>
+        </section>
+
+        <!-- SECTION C: Meetings Conducted -->
+        <section id="section-c" class="section-card">
+          <div class="section-header">
+            <span class="section-tag">Section C</span>
+            <h3>Meetings Conducted (Last Five Years)</h3>
+            <p class="section-instruction">Details of Executive Committee Meetings and General Body Meetings organized during the last five academic years.</p>
+          </div>
+          
+          <div class="dynamic-container" id="meetingsList">
+            <!-- Dynamic entries inserted here -->
+          </div>
+          <button type="button" class="btn-add-item" id="btnAddMeeting">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            Add Meeting Entry
+          </button>
+        </section>
+
+        <!-- SECTION D: Activities Organized -->
+        <section id="section-d" class="section-card">
+          <div class="section-header">
+            <span class="section-tag">Section D</span>
+            <h3>Activities Organized (Last Five Academic Years)</h3>
+            <p class="section-instruction">Record alumni meets, seminars, webinars, workshops, career guidance, placement, mentoring, or outreach sessions conducted.</p>
+          </div>
+          
+          <div class="dynamic-container" id="activitiesList">
+            <!-- Dynamic entries inserted here -->
+          </div>
+          <button type="button" class="btn-add-item" id="btnAddActivity">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            Add Activity Entry
+          </button>
+        </section>
+
+        <!-- SECTION E: Alumni Contributions -->
+        <section id="section-e" class="section-card">
+          <div class="section-header">
+            <span class="section-tag">Section E</span>
+            <h3>Alumni Contributions</h3>
+            <p class="section-instruction">Check all types of support provided by alumni and add details of specific contributions made.</p>
+          </div>
+          
+          <div class="form-grid">
+            <div class="form-group col-12">
+              <label class="form-label">1. Types of Contributions Received (Select all applicable) <span class="required-star">*</span></label>
+              <div class="options-grid">
+                <label class="control-option"><input type="checkbox" name="contribution_types" value="Financial Contribution"><span>Financial Contribution</span></label>
+                <label class="control-option"><input type="checkbox" name="contribution_types" value="Infrastructure Support"><span>Infrastructure Support</span></label>
+                <label class="control-option"><input type="checkbox" name="contribution_types" value="Laboratory Equipment"><span>Laboratory Equipment</span></label>
+                <label class="control-option"><input type="checkbox" name="contribution_types" value="Books/Journals"><span>Books/Journals</span></label>
+                <label class="control-option"><input type="checkbox" name="contribution_types" value="Scholarships"><span>Scholarships</span></label>
+                <label class="control-option"><input type="checkbox" name="contribution_types" value="Endowment"><span>Endowment</span></label>
+                <label class="control-option"><input type="checkbox" name="contribution_types" value="Student Mentoring"><span>Student Mentoring</span></label>
+                <label class="control-option"><input type="checkbox" name="contribution_types" value="Internship Support"><span>Internship Support</span></label>
+                <label class="control-option"><input type="checkbox" name="contribution_types" value="Placement Support"><span>Placement Support</span></label>
+                <label class="control-option"><input type="checkbox" name="contribution_types" value="Guest Lectures"><span>Guest Lectures</span></label>
+                <label class="control-option"><input type="checkbox" name="contribution_types" value="Industry Collaboration"><span>Industry Collaboration</span></label>
+                <label class="control-option"><input type="checkbox" name="contribution_types" value="Research Collaboration"><span>Research Collaboration</span></label>
+                <label class="control-option"><input type="checkbox" name="contribution_types" value="Sponsorship"><span>Sponsorship</span></label>
+                <label class="control-option"><input type="checkbox" name="contribution_types" value="Community Service"><span>Community Service</span></label>
+                <label class="control-option"><input type="checkbox" name="contribution_types" value="Other"><span>Other</span></label>
+              </div>
+              <span class="form-error-msg">Please check at least one type of contribution.</span>
+            </div>
+          </div>
+          
+          <div class="dynamic-container" id="contributionsList">
+            <!-- Dynamic entries inserted here -->
+          </div>
+          <button type="button" class="btn-add-item" id="btnAddContribution">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            Add Contribution Detail
+          </button>
+        </section>
+
+        <!-- SECTION F: Scholarships, Awards & Financial Assistance -->
+        <section id="section-f" class="section-card">
+          <div class="section-header">
+            <span class="section-tag">Section F</span>
+            <h3>Scholarships, Awards & Financial Assistance</h3>
+            <p class="section-instruction">Provide details of scholarships, awards, endowments, or direct financial support instituted by the Alumni Association.</p>
+          </div>
+          
+          <div class="dynamic-container" id="scholarshipsList">
+            <!-- Dynamic entries inserted here -->
+          </div>
+          <button type="button" class="btn-add-item" id="btnAddScholarship">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            Add Scholarship / Award
+          </button>
+        </section>
+
+        <!-- SECTION G: Student Support Initiatives -->
+        <section id="section-g" class="section-card">
+          <div class="section-header">
+            <span class="section-tag">Section G</span>
+            <h3>Student Support Initiatives</h3>
+            <p class="section-instruction">Tick student support initiatives active in the department and supply brief descriptive details.</p>
+          </div>
+          
+          <div class="form-grid">
+            <div class="form-group col-12">
+              <label class="form-label">Initiatives Undertaken (Select all applicable) <span class="required-star">*</span></label>
+              <div class="options-grid">
+                <label class="control-option"><input type="checkbox" name="support_initiatives" value="Career Guidance" data-target="desc_career"><span>Career Guidance</span></label>
+                <label class="control-option"><input type="checkbox" name="support_initiatives" value="Placement Assistance" data-target="desc_placement"><span>Placement Assistance</span></label>
+                <label class="control-option"><input type="checkbox" name="support_initiatives" value="Competitive Exam Coaching" data-target="desc_exam"><span>Competitive Exam Coaching</span></label>
+                <label class="control-option"><input type="checkbox" name="support_initiatives" value="Entrepreneurship Support" data-target="desc_entrepreneur"><span>Entrepreneurship Support</span></label>
+                <label class="control-option"><input type="checkbox" name="support_initiatives" value="Higher Education Guidance" data-target="desc_highered"><span>Higher Education Guidance</span></label>
+                <label class="control-option"><input type="checkbox" name="support_initiatives" value="Mentoring Programmes" data-target="desc_mentor"><span>Mentoring Programmes</span></label>
+                <label class="control-option"><input type="checkbox" name="support_initiatives" value="Financial Assistance" data-target="desc_fin_assist"><span>Financial Assistance</span></label>
+                <label class="control-option"><input type="checkbox" name="support_initiatives" value="Emergency Support" data-target="desc_emergency"><span>Emergency Support</span></label>
+                <label class="control-option"><input type="checkbox" name="support_initiatives" value="Skill Development Programmes" data-target="desc_skills"><span>Skill Development Programmes</span></label>
+                <label class="control-option"><input type="checkbox" name="support_initiatives" value="Other" data-target="desc_other_support"><span>Other Support</span></label>
+              </div>
+              <span class="form-error-msg">Please select at least one initiative.</span>
+            </div>
+
+            <!-- Conditional text descriptions -->
+            <div class="form-group col-12 init-desc-box" id="desc_career" style="display:none;">
+              <label class="form-label">Career Guidance Details</label>
+              <textarea name="support_career_details" rows="2" class="form-control" placeholder="Describe the career guidance events, target batch, and outcomes..."></textarea>
+            </div>
+            <div class="form-group col-12 init-desc-box" id="desc_placement" style="display:none;">
+              <label class="form-label">Placement Assistance Details</label>
+              <textarea name="support_placement_details" rows="2" class="form-control" placeholder="Describe recruitment drives, mock interview support, and number of placed students..."></textarea>
+            </div>
+            <div class="form-group col-12 init-desc-box" id="desc_exam" style="display:none;">
+              <label class="form-label">Competitive Exam Coaching Details</label>
+              <textarea name="support_exam_details" rows="2" class="form-control" placeholder="Describe UGC-NET/JRF, GATE, Civil Services or other coaching supports..."></textarea>
+            </div>
+            <div class="form-group col-12 init-desc-box" id="desc_entrepreneur" style="display:none;">
+              <label class="form-label">Entrepreneurship Support Details</label>
+              <textarea name="support_entrepreneur_details" rows="2" class="form-control" placeholder="Describe funding, incubation space, or business mentoring setups..."></textarea>
+            </div>
+            <div class="form-group col-12 init-desc-box" id="desc_highered" style="display:none;">
+              <label class="form-label">Higher Education Guidance Details</label>
+              <textarea name="support_highered_details" rows="2" class="form-control" placeholder="Provide information on university selection seminars, overseas opportunities guidance, etc..."></textarea>
+            </div>
+            <div class="form-group col-12 init-desc-box" id="desc_mentor" style="display:none;">
+              <label class="form-label">Mentoring Programmes Details</label>
+              <textarea name="support_mentor_details" rows="2" class="form-control" placeholder="Details of direct alumnus-to-student mentoring arrangements..."></textarea>
+            </div>
+            <div class="form-group col-12 init-desc-box" id="desc_fin_assist" style="display:none;">
+              <label class="form-label">Financial Assistance Details</label>
+              <textarea name="support_fin_details" rows="2" class="form-control" placeholder="Provide details on fee support, textbook funds, or laptop aids..."></textarea>
+            </div>
+            <div class="form-group col-12 init-desc-box" id="desc_emergency" style="display:none;">
+              <label class="form-label">Emergency Support Details</label>
+              <textarea name="support_emergency_details" rows="2" class="form-control" placeholder="Describe medical aids, disaster relief supports, or quick assistance funds..."></textarea>
+            </div>
+            <div class="form-group col-12 init-desc-box" id="desc_skills" style="display:none;">
+              <label class="form-label">Skill Development Programmes Details</label>
+              <textarea name="support_skills_details" rows="2" class="form-control" placeholder="Describe technical bootcamps, soft-skills training, or coding workshops run by alumni..."></textarea>
+            </div>
+            <div class="form-group col-12 init-desc-box" id="desc_other_support" style="display:none;">
+              <label class="form-label">Other Student Support Details</label>
+              <textarea name="support_other_details" rows="2" class="form-control" placeholder="Provide details of any other support initiatives..."></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION H: Distinguished Alumni -->
+        <section id="section-h" class="section-card">
+          <div class="section-header">
+            <span class="section-tag">Section H</span>
+            <h3>Distinguished Alumni</h3>
+            <p class="section-instruction">Details of notable alumni who have brought recognition to the department through exceptional achievements, positions, or awards.</p>
+          </div>
+          
+          <div class="dynamic-container" id="distinguishedAlumniList">
+            <!-- Dynamic entries inserted here -->
+          </div>
+          <button type="button" class="btn-add-item" id="btnAddDistinguished">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            Add Notable Alumnus
+          </button>
+        </section>
+
+        <!-- SECTION I: Publications & Communications -->
+        <section id="section-i" class="section-card">
+          <div class="section-header">
+            <span class="section-tag">Section I</span>
+            <h3>Publications & Communications</h3>
+            <p class="section-instruction">Provide status details on periodicals, social networks, and communications active under the Alumni Association.</p>
+          </div>
+          
+          <div class="form-grid">
+            <!-- Newsletter -->
+            <div class="form-group col-4">
+              <label class="form-label">1. Alumni Newsletter</label>
+              <div class="options-stack">
+                <label class="control-option"><input type="checkbox" name="pub_news" value="Yes" data-target="pub_news_details"><span>Active / Published</span></label>
+              </div>
+            </div>
+            <div class="form-group col-4" id="pub_news_details_freq" style="visibility: hidden;">
+              <label for="pub_news_frequency" class="form-label">Newsletter Frequency</label>
+              <input type="text" id="pub_news_frequency" name="pub_news_frequency" class="form-control" placeholder="e.g., Half-yearly, Annual">
+            </div>
+            <div class="form-group col-4" id="pub_news_details_link" style="visibility: hidden;">
+              <label for="pub_news_url" class="form-label">Newsletter URL/Link</label>
+              <input type="url" id="pub_news_url" name="pub_news_url" class="form-control" placeholder="https://...">
+            </div>
+
+            <!-- Magazine -->
+            <div class="form-group col-4">
+              <label class="form-label">2. Alumni Magazine</label>
+              <div class="options-stack">
+                <label class="control-option"><input type="checkbox" name="pub_mag" value="Yes" data-target="pub_mag_details"><span>Active / Published</span></label>
+              </div>
+            </div>
+            <div class="form-group col-4" id="pub_mag_details_freq" style="visibility: hidden;">
+              <label for="pub_mag_frequency" class="form-label">Magazine Frequency</label>
+              <input type="text" id="pub_mag_frequency" name="pub_mag_frequency" class="form-control" placeholder="e.g., Annual">
+            </div>
+            <div class="form-group col-4" id="pub_mag_details_link" style="visibility: hidden;">
+              <label for="pub_mag_url" class="form-label">Magazine Link / Details</label>
+              <input type="text" id="pub_mag_url" name="pub_mag_url" class="form-control" placeholder="Issue details or URL">
+            </div>
+
+            <!-- Annual Report -->
+            <div class="form-group col-4">
+              <label class="form-label">3. Annual Report</label>
+              <div class="options-stack">
+                <label class="control-option"><input type="checkbox" name="pub_rep" value="Yes" data-target="pub_rep_details"><span>Compiled Annually</span></label>
+              </div>
+            </div>
+            <div class="form-group col-8" id="pub_rep_details_link" style="visibility: hidden;">
+              <label for="pub_rep_url" class="form-label">Annual Report Link/Location</label>
+              <input type="url" id="pub_rep_url" name="pub_rep_url" class="form-control" placeholder="Link to website or file server">
+            </div>
+
+            <!-- Website -->
+            <div class="form-group col-4">
+              <label class="form-label">4. Dedicated Website</label>
+              <div class="options-stack">
+                <label class="control-option"><input type="checkbox" name="pub_web" value="Yes" data-target="pub_web_details"><span>Available</span></label>
+              </div>
+            </div>
+            <div class="form-group col-8" id="pub_web_details_link" style="visibility: hidden;">
+              <label for="pub_web_url" class="form-label">Website URL</label>
+              <input type="url" id="pub_web_url" name="pub_web_url" class="form-control" placeholder="https://alumni...">
+            </div>
+
+            <!-- Social Media -->
+            <div class="form-group col-4">
+              <label class="form-label">5. Social Media Platforms</label>
+              <div class="options-stack">
+                <label class="control-option"><input type="checkbox" name="pub_social" value="Yes" data-target="pub_social_details"><span>Active Accounts</span></label>
+              </div>
+            </div>
+            <div class="form-group col-8" id="pub_social_details_link" style="visibility: hidden;">
+              <label for="pub_social_url" class="form-label">Platform Links (Facebook/LinkedIn etc.)</label>
+              <input type="text" id="pub_social_url" name="pub_social_url" class="form-control" placeholder="URLs (comma separated)">
+            </div>
+
+            <!-- WhatsApp Groups -->
+            <div class="form-group col-4">
+              <label class="form-label">6. WhatsApp Groups</label>
+              <div class="options-stack">
+                <label class="control-option"><input type="checkbox" name="pub_whatsapp" value="Yes" data-target="pub_whatsapp_details"><span>Active Groups</span></label>
+              </div>
+            </div>
+            <div class="form-group col-8" id="pub_whatsapp_details_link" style="visibility: hidden;">
+              <label for="pub_whatsapp_url" class="form-label">Number of Groups & Contact Persons</label>
+              <input type="text" id="pub_whatsapp_url" name="pub_whatsapp_url" class="form-control" placeholder="e.g., 3 batch-wise groups managed by Dr. Hari">
+            </div>
+
+            <!-- Email Groups -->
+            <div class="form-group col-4">
+              <label class="form-label">7. Email Groups / Lists</label>
+              <div class="options-stack">
+                <label class="control-option"><input type="checkbox" name="pub_email" value="Yes" data-target="pub_email_details"><span>Active Mailing Lists</span></label>
+              </div>
+            </div>
+            <div class="form-group col-8" id="pub_email_details_link" style="visibility: hidden;">
+              <label for="pub_email_url" class="form-label">Mailing List Address / Platform</label>
+              <input type="text" id="pub_email_url" name="pub_email_url" class="form-control" placeholder="e.g., Google Group / Mailchimp list details">
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION J: Photographs & Supporting Documents -->
+        <section id="section-j" class="section-card">
+          <div class="section-header">
+            <span class="section-tag">Section J</span>
+            <h3>Photographs & Supporting Documents</h3>
+            <p class="section-instruction">Upload relevant supporting evidence. Multiple file selections are allowed. (PDF, JPG, PNG format, up to 10MB each).</p>
+          </div>
+          
+          <div class="form-grid">
+            <div class="form-group col-12">
+              <label class="form-label">Upload Files</label>
+              <div class="file-upload-zone" id="dropzone">
+                <input type="file" id="file_uploader" multiple style="display:none;">
+                <svg viewBox="0 0 24 24">
+                  <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/>
+                </svg>
+                <div class="file-upload-text"><strong>Click to select files</strong> or drag and drop here</div>
+                <div class="file-upload-subtext">Alumni Meet Photos, Event Reports, Brochures, News Clippings, Minutes, etc.</div>
+              </div>
+              <div class="file-list" id="uploadedFilesList">
+                <!-- Mock list of uploaded files -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION K: Achievements -->
+        <section id="section-k" class="section-card">
+          <div class="section-header">
+            <span class="section-tag">Section K</span>
+            <h3>Achievements (Last Five Years)</h3>
+            <p class="section-instruction">Mention major milestones, awards, infrastructure developments, or fundraising activities achieved by the Association.</p>
+          </div>
+          
+          <div class="form-grid">
+            <div class="form-group col-12">
+              <label for="achievements_summary" class="form-label">Major Achievements Summary <span class="required-star">*</span></label>
+              <span class="label-desc">Outline awards (e.g., Best Alumni Association), infrastructure built, major research tie-ups, or large endowment funds.</span>
+              <textarea id="achievements_summary" name="achievements_summary" rows="8" class="form-control" placeholder="Provide details of significant achievements here..." required></textarea>
+              <span class="form-error-msg">This field is required.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION L: Future Plans -->
+        <section id="section-l" class="section-card">
+          <div class="section-header">
+            <span class="section-tag">Section L</span>
+            <h3>Future Plans (Next Three Years)</h3>
+            <p class="section-instruction">Detail proposed initiatives to strengthen alumni connections, fundraise, and assist current batches.</p>
+          </div>
+          
+          <div class="form-grid">
+            <div class="form-group col-6">
+              <label for="plan_academic" class="form-label">Academic Activities</label>
+              <textarea id="plan_academic" name="plan_academic" rows="3" class="form-control" placeholder="Seminars, webinars, guest lectures, curriculum inputs..."></textarea>
+            </div>
+            
+            <div class="form-group col-6">
+              <label for="plan_infra" class="form-label">Infrastructure Support</label>
+              <textarea id="plan_infra" name="plan_infra" rows="3" class="form-control" placeholder="Lab renovations, books, smart classrooms..."></textarea>
+            </div>
+            
+            <div class="form-group col-6">
+              <label for="plan_scholarship" class="form-label">Scholarships & Awards</label>
+              <textarea id="plan_scholarship" name="plan_scholarship" rows="3" class="form-control" placeholder="Instituting new student awards, endowments..."></textarea>
+            </div>
+            
+            <div class="form-group col-6">
+              <label for="plan_placement" class="form-label">Placement & Career Initiatives</label>
+              <textarea id="plan_placement" name="plan_placement" rows="3" class="form-control" placeholder="Mock placement drives, soft skills training..."></textarea>
+            </div>
+            
+            <div class="form-group col-6">
+              <label for="plan_networking" class="form-label">Alumni Networking</label>
+              <textarea id="plan_networking" name="plan_networking" rows="3" class="form-control" placeholder="Chapters formation, annual meets, newsletter upgrades..."></textarea>
+            </div>
+            
+            <div class="form-group col-6">
+              <label for="plan_intl" class="form-label">International Alumni Engagement</label>
+              <textarea id="plan_intl" name="plan_intl" rows="3" class="form-control" placeholder="Reaching overseas alumni, online interactions..."></textarea>
+            </div>
+            
+            <div class="form-group col-6">
+              <label for="plan_fundraising" class="form-label">Fundraising Plans</label>
+              <textarea id="plan_fundraising" name="plan_fundraising" rows="3" class="form-control" placeholder="Target targets, donor networking drives..."></textarea>
+            </div>
+            
+            <div class="form-group col-6">
+              <label for="plan_research" class="form-label">Research Collaboration</label>
+              <textarea id="plan_research" name="plan_research" rows="3" class="form-control" placeholder="Joint publications, internships in alumni labs..."></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION M: Challenges and Suggestions -->
+        <section id="section-m" class="section-card">
+          <div class="section-header">
+            <span class="section-tag">Section M</span>
+            <h3>Challenges & Suggestions</h3>
+            <p class="section-instruction">Provide feedback regarding obstacles and ideas to improve alumni engagement and institutional support.</p>
+          </div>
+          
+          <div class="form-grid">
+            <div class="form-group col-12">
+              <label for="challenge_major" class="form-label">1. Major challenges faced by the Alumni Association <span class="required-star">*</span></label>
+              <textarea id="challenge_major" name="challenge_major" rows="3" class="form-control" placeholder="e.g., Low participation of young graduates, lack of office space, database tracking difficulties..." required></textarea>
+              <span class="form-error-msg">This field is required.</span>
+            </div>
+            
+            <div class="form-group col-12">
+              <label for="suggestion_strengthen" class="form-label">2. Suggestions for strengthening alumni engagement <span class="required-star">*</span></label>
+              <textarea id="suggestion_strengthen" name="suggestion_strengthen" rows="3" class="form-control" placeholder="e.g., Central digital portal, department reunions during convocation..." required></textarea>
+              <span class="form-error-msg">This field is required.</span>
+            </div>
+            
+            <div class="form-group col-12">
+              <label for="support_expected" class="form-label">3. Support expected from the University <span class="required-star">*</span></label>
+              <textarea id="support_expected" name="support_expected" rows="3" class="form-control" placeholder="e.g., Institutional registry support, server space for alumni web page, administrative assistance..." required></textarea>
+              <span class="form-error-msg">This field is required.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION N: Declaration -->
+        <section id="section-n" class="section-card">
+          <div class="section-header">
+            <span class="section-tag">Section N</span>
+            <h3>Declaration</h3>
+            <p class="section-instruction">Final review and sign-off on the provided department survey details.</p>
+          </div>
+          
+          <div class="declaration-text">
+            "I hereby certify that the information furnished above is true and correct to the best of my knowledge."
+          </div>
+          
+          <div class="form-grid">
+            <div class="form-group col-12">
+              <label class="control-option">
+                <input type="checkbox" name="declaration_certified" id="declaration_certified" value="Yes" required>
+                <span><strong>I agree to the declaration statement above.</strong> <span class="required-star">*</span></span>
+              </label>
+              <span class="form-error-msg">You must check this box to submit.</span>
+            </div>
+            
+            <div class="form-group col-6">
+              <label for="dec_resp_name" class="form-label">Name of the Respondent <span class="required-star">*</span></label>
+              <input type="text" id="dec_resp_name" name="dec_resp_name" class="form-control" placeholder="Full Name" required>
+              <span class="form-error-msg">This field is required.</span>
+            </div>
+            
+            <div class="form-group col-6">
+              <label for="dec_resp_desig" class="form-label">Designation <span class="required-star">*</span></label>
+              <input type="text" id="dec_resp_desig" name="dec_resp_desig" class="form-control" placeholder="e.g., Head of the Department" required>
+              <span class="form-error-msg">This field is required.</span>
+            </div>
+            
+            <div class="form-group col-6">
+              <label for="dec_resp_dept" class="form-label">Department <span class="required-star">*</span></label>
+              <input type="text" id="dec_resp_dept" name="dec_resp_dept" class="form-control" placeholder="e.g., Department of Physics" required>
+              <span class="form-error-msg">This field is required.</span>
+            </div>
+            
+            <div class="form-group col-6">
+              <label for="dec_resp_date" class="form-label">Date <span class="required-star">*</span></label>
+              <input type="date" id="dec_resp_date" name="dec_resp_date" class="form-control" required>
+              <span class="form-error-msg">Please enter a valid date.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Stepper Bottom Controls -->
+        <div class="bottom-controls">
+          <div class="controls-left">
+            <button type="button" class="btn btn-secondary" id="btnPrev" disabled>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+              Previous Section
+            </button>
+            <button type="button" class="btn btn-secondary" id="btnNext">
+              Next Section
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+            <button type="submit" class="btn btn-primary" id="btnSubmit" style="display:none;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+              Final Submit
+            </button>
+          </div>
+          
+          <div class="controls-right">
+            <button type="button" class="btn btn-secondary" id="btnGuide" title="Google/Microsoft Forms integration guidelines">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+              Forms Setup Guide
+            </button>
+            <button type="button" class="btn btn-secondary" id="btnExport" title="Download responses as JSON backup file">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+              Download JSON
+            </button>
+            <button type="button" class="btn btn-secondary" id="btnImport" title="Restore responses from a downloaded JSON file">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+              Upload JSON
+            </button>
+            <button type="button" class="btn btn-accent" id="btnPrint" title="Print/Save as PDF dossier for archives">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+              Print / Save PDF
+            </button>
+          </div>
+        </div>
+      </form>
+    </main>
+
+  </div>
+
+  <!-- Footnotes -->
+  <footer>
+    <div class="footer-container">
+      <div>&copy; 2026 University of Calicut. All Rights Reserved.</div>
+      <div>Designed for teach departments accreditation documentation.</div>
+    </div>
+  </footer>
+
+  <!-- TEMPLATES FOR DYNAMIC CARDS -->
+
+  <!-- Office Bearer Template -->
+  <template id="tplOfficeBearer">
+    <div class="dynamic-card" data-index="">
+      <div class="dynamic-card-header">
+        <span class="dynamic-card-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Office Bearer #<span class="item-num">1</span>
+        </span>
+        <button type="button" class="btn-remove-item btn-remove-bearer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          Remove
+        </button>
+      </div>
+      <div class="form-grid">
+        <div class="form-group col-4">
+          <label class="form-label">Role <span class="required-star">*</span></label>
+          <select name="bearer_role" class="form-control" required>
+            <option value="">-- Select Role --</option>
+            <option value="President">President</option>
+            <option value="Vice President">Vice President</option>
+            <option value="Secretary">Secretary</option>
+            <option value="Joint Secretary">Joint Secretary</option>
+            <option value="Treasurer">Treasurer</option>
+            <option value="Executive Committee Member">Executive Committee Member</option>
+          </select>
+          <span class="form-error-msg">Please select a role.</span>
+        </div>
+        <div class="form-group col-4">
+          <label class="form-label">Name <span class="required-star">*</span></label>
+          <input type="text" name="bearer_name" class="form-control" placeholder="Bearer's Full Name" required>
+          <span class="form-error-msg">This field is required.</span>
+        </div>
+        <div class="form-group col-4">
+          <label class="form-label">Designation / Profession <span class="required-star">*</span></label>
+          <input type="text" name="bearer_designation" class="form-control" placeholder="e.g. Asst. Professor / Advocate" required>
+          <span class="form-error-msg">This field is required.</span>
+        </div>
+        <div class="form-group col-4">
+          <label class="form-label">Graduation Year <span class="required-star">*</span></label>
+          <input type="number" name="bearer_grad_year" min="1968" max="2026" class="form-control" placeholder="YYYY" required>
+          <span class="form-error-msg">Please enter a valid year.</span>
+        </div>
+        <div class="form-group col-4">
+          <label class="form-label">Contact Number <span class="required-star">*</span></label>
+          <input type="tel" name="bearer_contact" class="form-control" placeholder="10-digit number" pattern="[0-9]{10}" required>
+          <span class="form-error-msg">Enter a valid 10-digit number.</span>
+        </div>
+        <div class="form-group col-4">
+          <label class="form-label">Email Address <span class="required-star">*</span></label>
+          <input type="email" name="bearer_email" class="form-control" placeholder="email@domain.com" required>
+          <span class="form-error-msg">Enter a valid email.</span>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <!-- Meeting Template -->
+  <template id="tplMeeting">
+    <div class="dynamic-card" data-index="">
+      <div class="dynamic-card-header">
+        <span class="dynamic-card-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          Meeting Entry #<span class="item-num">1</span>
+        </span>
+        <button type="button" class="btn-remove-item btn-remove-meeting">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          Remove
+        </button>
+      </div>
+      <div class="form-grid">
+        <div class="form-group col-3">
+          <label class="form-label">Academic Year <span class="required-star">*</span></label>
+          <select name="meeting_year" class="form-control" required>
+            <option value="">-- Select Year --</option>
+            <option value="2021-22">2021-22</option>
+            <option value="2022-23">2022-23</option>
+            <option value="2023-24">2023-24</option>
+            <option value="2024-25">2024-25</option>
+            <option value="2025-26">2025-26</option>
+          </select>
+          <span class="form-error-msg">Please select an academic year.</span>
+        </div>
+        <div class="form-group col-3">
+          <label class="form-label">Exec Committee Meetings <span class="required-star">*</span></label>
+          <input type="number" name="meeting_exec_count" min="0" class="form-control" placeholder="Number of meetings" required>
+          <span class="form-error-msg">This field is required.</span>
+        </div>
+        <div class="form-group col-3">
+          <label class="form-label">General Body Meetings <span class="required-star">*</span></label>
+          <input type="number" name="meeting_gb_count" min="0" class="form-control" placeholder="Number of meetings" required>
+          <span class="form-error-msg">This field is required.</span>
+        </div>
+        <div class="form-group col-3">
+          <label class="form-label">Mode of Meeting <span class="required-star">*</span></label>
+          <select name="meeting_mode" class="form-control" required>
+            <option value="">-- Select Mode --</option>
+            <option value="Offline">Offline</option>
+            <option value="Online">Online</option>
+            <option value="Hybrid">Hybrid</option>
+          </select>
+          <span class="form-error-msg">Please select mode.</span>
+        </div>
+        <div class="form-group col-4">
+          <label class="form-label">Date(s) of Meetings <span class="required-star">*</span></label>
+          <input type="text" name="meeting_dates" class="form-control" placeholder="e.g. 12/09/2024, 05/01/2025" required>
+          <span class="form-error-msg">Enter dates details.</span>
+        </div>
+        <div class="form-group col-4">
+          <label class="form-label">Minutes Available? <span class="required-star">*</span></label>
+          <select name="meeting_minutes_status" class="form-control" required>
+            <option value="">-- Select --</option>
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+          </select>
+          <span class="form-error-msg">Please select an option.</span>
+        </div>
+        <div class="form-group col-4">
+          <label class="form-label">Upload Minutes (Optional)</label>
+          <input type="file" name="meeting_minutes_file" class="form-control">
+        </div>
+        <div class="form-group col-12">
+          <label class="form-label">Brief Agenda <span class="required-star">*</span></label>
+          <textarea name="meeting_agenda" rows="2" class="form-control" placeholder="List the major agenda items of the meetings..." required></textarea>
+          <span class="form-error-msg">Please provide agenda description.</span>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <!-- Activity Template -->
+  <template id="tplActivity">
+    <div class="dynamic-card" data-index="">
+      <div class="dynamic-card-header">
+        <span class="dynamic-card-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Activity #<span class="item-num">1</span>
+        </span>
+        <button type="button" class="btn-remove-item btn-remove-activity">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          Remove
+        </button>
+      </div>
+      <div class="form-grid">
+        <div class="form-group col-4">
+          <label class="form-label">Academic Year <span class="required-star">*</span></label>
+          <select name="act_year" class="form-control" required>
+            <option value="">-- Select Year --</option>
+            <option value="2021-22">2021-22</option>
+            <option value="2022-23">2022-23</option>
+            <option value="2023-24">2023-24</option>
+            <option value="2024-25">2024-25</option>
+            <option value="2025-26">2025-26</option>
+          </select>
+          <span class="form-error-msg">Select Academic Year.</span>
+        </div>
+        <div class="form-group col-4">
+          <label class="form-label">Date <span class="required-star">*</span></label>
+          <input type="date" name="act_date" class="form-control" required>
+          <span class="form-error-msg">Provide a valid date.</span>
+        </div>
+        <div class="form-group col-4">
+          <label class="form-label">Type of Activity <span class="required-star">*</span></label>
+          <select name="act_type" class="form-control" required>
+            <option value="">-- Select Type --</option>
+            <option value="Alumni Meet">Alumni Meet</option>
+            <option value="Seminar">Seminar</option>
+            <option value="Workshop">Workshop</option>
+            <option value="Webinar">Webinar</option>
+            <option value="Career Guidance">Career Guidance</option>
+            <option value="Placement Support">Placement Support</option>
+            <option value="Mentoring Programme">Mentoring Programme</option>
+            <option value="Cultural Programme">Cultural Programme</option>
+            <option value="Sports Event">Sports Event</option>
+            <option value="Social Outreach">Social Outreach</option>
+            <option value="Community Service">Community Service</option>
+            <option value="Industry Interaction">Industry Interaction</option>
+            <option value="Research Collaboration">Research Collaboration</option>
+            <option value="Entrepreneurship Programme">Entrepreneurship Programme</option>
+            <option value="Other">Other</option>
+          </select>
+          <span class="form-error-msg">Select activity type.</span>
+        </div>
+        <div class="form-group col-12">
+          <label class="form-label">Title of Activity <span class="required-star">*</span></label>
+          <input type="text" name="act_title" class="form-control" placeholder="e.g. Annual Alumni Meet 2024 / Industry Insights Seminar" required>
+          <span class="form-error-msg">This field is required.</span>
+        </div>
+        <div class="form-group col-4">
+          <label class="form-label">Number of Participants <span class="required-star">*</span></label>
+          <input type="number" name="act_participants" min="1" class="form-control" placeholder="Count" required>
+          <span class="form-error-msg">Enter a valid positive number.</span>
+        </div>
+        <div class="form-group col-4">
+          <label class="form-label">Beneficiaries <span class="required-star">*</span></label>
+          <input type="text" name="act_beneficiaries" class="form-control" placeholder="e.g. PG Students / Final Year UG / Society" required>
+          <span class="form-error-msg">This field is required.</span>
+        </div>
+        <div class="form-group col-4">
+          <label class="form-label">Collaborating Organizations (if any)</label>
+          <input type="text" name="act_collaboration" class="form-control" placeholder="e.g. IEEE / Local NGOs / Tech Companies">
+        </div>
+        <div class="form-group col-12">
+          <label class="form-label">Brief Description <span class="required-star">*</span></label>
+          <textarea name="act_desc" rows="3" class="form-control" placeholder="Describe the topics discussed, guests, or activities conducted..." required></textarea>
+          <span class="form-error-msg">Please enter a description.</span>
+        </div>
+        <div class="form-group col-12">
+          <label class="form-label">Outcome / Impact <span class="required-star">*</span></label>
+          <textarea name="act_outcome" rows="2" class="form-control" placeholder="Describe the results: student job placements, knowledge gained, materials donated..." required></textarea>
+          <span class="form-error-msg">Please provide an outcome.</span>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <!-- Contribution Template -->
+  <template id="tplContribution">
+    <div class="dynamic-card" data-index="">
+      <div class="dynamic-card-header">
+        <span class="dynamic-card-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          Contribution Detail #<span class="item-num">1</span>
+        </span>
+        <button type="button" class="btn-remove-item btn-remove-contribution">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          Remove
+        </button>
+      </div>
+      <div class="form-grid">
+        <div class="form-group col-4">
+          <label class="form-label">Contribution Type <span class="required-star">*</span></label>
+          <select name="con_type" class="form-control" required>
+            <option value="">-- Select Type --</option>
+            <option value="Financial Contribution">Financial Contribution</option>
+            <option value="Infrastructure Support">Infrastructure Support</option>
+            <option value="Laboratory Equipment">Laboratory Equipment</option>
+            <option value="Books/Journals">Books/Journals</option>
+            <option value="Scholarships">Scholarships</option>
+            <option value="Endowment">Endowment</option>
+            <option value="Student Mentoring">Student Mentoring</option>
+            <option value="Internship Support">Internship Support</option>
+            <option value="Placement Support">Placement Support</option>
+            <option value="Guest Lectures">Guest Lectures</option>
+            <option value="Industry Collaboration">Industry Collaboration</option>
+            <option value="Research Collaboration">Research Collaboration</option>
+            <option value="Sponsorship">Sponsorship</option>
+            <option value="Community Service">Community Service</option>
+            <option value="Other">Other</option>
+          </select>
+          <span class="form-error-msg">Select a contribution type.</span>
+        </div>
+        <div class="form-group col-4">
+          <label class="form-label">Year of Contribution <span class="required-star">*</span></label>
+          <select name="con_year" class="form-control" required>
+            <option value="">-- Select Year --</option>
+            <option value="2021-22">2021-22</option>
+            <option value="2022-23">2022-23</option>
+            <option value="2023-24">2023-24</option>
+            <option value="2024-25">2024-25</option>
+            <option value="2025-26">2025-26</option>
+          </select>
+          <span class="form-error-msg">Select a year.</span>
+        </div>
+        <div class="form-group col-4">
+          <label class="form-label">Approximate Value (in INR) <span class="required-star">*</span></label>
+          <input type="text" name="con_value" class="form-control" placeholder="e.g. 50,000 / Non-Monetary" required>
+          <span class="form-error-msg">Provide approximate value or state Non-Monetary.</span>
+        </div>
+        <div class="form-group col-12">
+          <label class="form-label">Donor Name (Optional)</label>
+          <input type="text" name="con_donor" class="form-control" placeholder="Alumnus Name or Batch identifier (e.g. Batch of 1998)">
+        </div>
+        <div class="form-group col-12">
+          <label class="form-label">Description of Contribution <span class="required-star">*</span></label>
+          <textarea name="con_desc" rows="2" class="form-control" placeholder="Provide details (e.g. 50 books for departmental library, sponsored classroom renovation...)" required></textarea>
+          <span class="form-error-msg">This field is required.</span>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <!-- Scholarship Template -->
+  <template id="tplScholarship">
+    <div class="dynamic-card" data-index="">
+      <div class="dynamic-card-header">
+        <span class="dynamic-card-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg>
+          Scholarship / Award #<span class="item-num">1</span>
+        </span>
+        <button type="button" class="btn-remove-item btn-remove-scholarship">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          Remove
+        </button>
+      </div>
+      <div class="form-grid">
+        <div class="form-group col-6">
+          <label class="form-label">Name of Scholarship / Award <span class="required-star">*</span></label>
+          <input type="text" name="sch_name" class="form-control" placeholder="e.g. Prof. Joseph Endowment Merit Scholarship" required>
+          <span class="form-error-msg">This field is required.</span>
+        </div>
+        <div class="form-group col-3">
+          <label class="form-label">Year Started <span class="required-star">*</span></label>
+          <input type="number" name="sch_start_year" min="1968" max="2026" class="form-control" placeholder="YYYY" required>
+          <span class="form-error-msg">Provide a valid year.</span>
+        </div>
+        <div class="form-group col-3">
+          <label class="form-label">Academic Year Active <span class="required-star">*</span></label>
+          <select name="sch_active_year" class="form-control" required>
+            <option value="">-- Select Year --</option>
+            <option value="2021-22">2021-22</option>
+            <option value="2022-23">2022-23</option>
+            <option value="2023-24">2023-24</option>
+            <option value="2024-25">2024-25</option>
+            <option value="2025-26">2025-26</option>
+          </select>
+          <span class="form-error-msg">Select Academic Year.</span>
+        </div>
+        <div class="form-group col-4">
+          <label class="form-label">Eligibility Criteria <span class="required-star">*</span></label>
+          <input type="text" name="sch_eligibility" class="form-control" placeholder="e.g. Merit-cum-means for 1st Year MSc Physics" required>
+          <span class="form-error-msg">This field is required.</span>
+        </div>
+        <div class="form-group col-4">
+          <label class="form-label">Number of Beneficiaries <span class="required-star">*</span></label>
+          <input type="number" name="sch_beneficiaries" min="1" class="form-control" placeholder="Count" required>
+          <span class="form-error-msg">Provide a valid positive count.</span>
+        </div>
+        <div class="form-group col-4">
+          <label class="form-label">Total Amount Awarded (INR) <span class="required-star">*</span></label>
+          <input type="number" name="sch_amount" min="1" class="form-control" placeholder="e.g. 10000" required>
+          <span class="form-error-msg">Provide a valid amount.</span>
+        </div>
+        <div class="form-group col-12">
+          <label class="form-label">Purpose / Description <span class="required-star">*</span></label>
+          <textarea name="sch_purpose" rows="2" class="form-control" placeholder="Provide background details and intent of the award..." required></textarea>
+          <span class="form-error-msg">This field is required.</span>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <!-- Distinguished Alumni Template -->
+  <template id="tplDistinguished">
+    <div class="dynamic-card" data-index="">
+      <div class="dynamic-card-header">
+        <span class="dynamic-card-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          Distinguished Alumnus #<span class="item-num">1</span>
+        </span>
+        <button type="button" class="btn-remove-item btn-remove-distinguished">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          Remove
+        </button>
+      </div>
+      <div class="form-grid">
+        <div class="form-group col-4">
+          <label class="form-label">Alumnus Name <span class="required-star">*</span></label>
+          <input type="text" name="dist_name" class="form-control" placeholder="Full Name" required>
+          <span class="form-error-msg">This field is required.</span>
+        </div>
+        <div class="form-group col-4">
+          <label class="form-label">Batch (Graduation Year) <span class="required-star">*</span></label>
+          <input type="text" name="dist_batch" class="form-control" placeholder="e.g. 1994-1996 or 2012" required>
+          <span class="form-error-msg">This field is required.</span>
+        </div>
+        <div class="form-group col-4">
+          <label class="form-label">Current Position / Title <span class="required-star">*</span></label>
+          <input type="text" name="dist_position" class="form-control" placeholder="e.g. Scientist G / Director / CEO" required>
+          <span class="form-error-msg">This field is required.</span>
+        </div>
+        <div class="form-group col-6">
+          <label class="form-label">Current Organization <span class="required-star">*</span></label>
+          <input type="text" name="dist_org" class="form-control" placeholder="e.g. ISRO / University of Oxford" required>
+          <span class="form-error-msg">This field is required.</span>
+        </div>
+        <div class="form-group col-6">
+          <label class="form-label">Major Awards / Recognitions</label>
+          <input type="text" name="dist_awards" class="form-control" placeholder="e.g. Shanti Swarup Bhatnagar Prize / Young Scientist Award">
+        </div>
+        <div class="form-group col-12">
+          <label class="form-label">Major Achievements / Contribution Summary <span class="required-star">*</span></label>
+          <textarea name="dist_achievements" rows="3" class="form-control" placeholder="Summarize their career milestones and how they support the department..." required></textarea>
+          <span class="form-error-msg">This field is required.</span>
+        </div>
+      </div>
+    </div>
+  </template>
+
+
+  <!-- MODALS -->
+
+  <!-- Google/MS Forms Integration Hub Modal -->
+  <div class="modal-overlay" id="guideModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h4>Google Forms / MS Forms Compatibility Hub</h4>
+        <button type="button" class="modal-close" id="btnCloseGuide">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="alert-box info">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-top:2px;"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          <div>
+            <strong>Google / MS Forms Notice:</strong> 
+            Google Forms and MS Forms do not natively support "Dynamic Arrays" (i.e. letting the respondent press "Add New" for complex objects like office bearers or activities). To deploy this survey officially, follow the recommended setup mapping below.
+          </div>
+        </div>
+
+        <p style="font-size: 0.9rem; margin-bottom: 1rem;">
+          To recreate this survey on platforms like Google Forms, you should utilize separate Section Breaks and choose the matching question types below:
+        </p>
+
+        <table class="forms-compatibility-table">
+          <thead>
+            <tr>
+              <th>Survey Section</th>
+              <th>Field / Subject</th>
+              <th>Form Type Map</th>
+              <th>Platform Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Sec A: Dept Details</strong></td>
+              <td>Department details, contact, registration</td>
+              <td>Multiple sections, Short answer, Radio, Email</td>
+              <td>
+                <span class="badge-tag badge-google">Google: Section 1</span><br>
+                <span class="badge-tag badge-ms">MS: Page 1</span>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Sec B: Office Bearers</strong></td>
+              <td>President, Secretary, Treasurer details</td>
+              <td>Grid or Text Block per bearer</td>
+              <td>Create fixed entry groups (e.g. Bearer 1, Bearer 2)</td>
+            </tr>
+            <tr>
+              <td><strong>Sec C: Meetings</strong></td>
+              <td>Meeting occurrences, dates, modes</td>
+              <td>Multiple Choice Grid or Paragraph</td>
+              <td>Use "Grid" type to map years as rows and counts as columns</td>
+            </tr>
+            <tr>
+              <td><strong>Sec D: Activities</strong></td>
+              <td>Academic year, titles, dates, descriptions</td>
+              <td>Paragraph / Multi-text</td>
+              <td>Advise departments to paste details or upload CSV template</td>
+            </tr>
+            <tr>
+              <td><strong>Sec E: Contributions</strong></td>
+              <td>Tick lists and values</td>
+              <td>Checkboxes + Short Answers</td>
+              <td>Checkboxes are natively compatible across all platforms</td>
+            </tr>
+            <tr>
+              <td><strong>Sec J: Supporting Files</strong></td>
+              <td>Photographs, reports, minutes</td>
+              <td>File Upload field</td>
+              <td>
+                <span class="badge-tag badge-google">Requires Google Drive space</span><br>
+                <span class="badge-tag badge-ms">Requires OneDrive / SharePoint</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="alert-box warning" style="margin-top:1.5rem;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/></svg>
+          <div>
+            <strong>Recreation Tip:</strong> 
+            Alternatively, you can have departments fill out this interactive web page locally, click the <strong>"Download JSON"</strong> button, and upload their completed JSON data file directly into a single "File Upload" field in your central Google/MS Form!
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" id="btnCloseGuideBtn">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript file -->
+  <script src="app.js"></script>
+</body>
+</html>
